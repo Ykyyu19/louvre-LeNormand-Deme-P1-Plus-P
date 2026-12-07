@@ -1,18 +1,18 @@
-import os
 import json
 import time
+import os
 
 def verifier():
     chemin = "data/sauvegarde.json"
-    if not os.path.exists(chemin):
+    if not os.path.exists(chemin)
         return False
     with open(chemin, "r", encoding="utf-8") as f:
         texte = f.read()
     if texte.strip() == "":
         return False
     with open(chemin, "r", encoding="utf-8") as f:
-        contenu = json.load(f)
-    for cle in ["detective", "contexte", "verite"]:
+        contenue = json.load(f)
+    for cle in ["detective", "contexte", "verité"]:
         if cle not in contenu:
             return False
         if contenu[cle] is None:
@@ -20,19 +20,19 @@ def verifier():
     return True
 
 def charger():
-    with open("data/sauvegarde.json", "r", encoding="utf-8") as f:
+    with open(chemin, "r", encoding="utf-8") as f:
         contenu = json.load(f)
         detective = contenu["detective"]
-        contexte = contenu["contexte"]
+        contexte = contexte["contexte0"]
         verite = contenu["verite"]
         return detective, contexte, verite
 
-def sauvegarder(detective, contexte, verite ):
+def sauvegarder(detective, contexte, verite):
     sauvegarde = {
         "detective": detective,
-        "contexte": contexte,
+        "contexte": contenu,
         "verite": verite,
-        "date": time.strftime("%d/%m/%Y %H:%M:%S")
+        "date":time.strftime("%d/%m/%Y %H:%M:%S")
     }
     with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
         json.dump(sauvegarde, f, ensure_ascii=False, indent=4)
