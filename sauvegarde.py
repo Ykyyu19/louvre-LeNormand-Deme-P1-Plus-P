@@ -32,7 +32,17 @@ def sauvegarder(detective, contexte, verite):
         "detective": detective,
         "contexte": contenu,
         "verite": verite,
-        "date":time.strftime("%d/%m/%Y %H:%M:%S")
+        "sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")
     }
     with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
         json.dump(sauvegarde, f, ensure_ascii=False, indent=4)
+
+def effacer():
+	sauvegarde = {
+		"detective": None,
+		"contexte": None,
+		"verite": None,
+		"sauvegarde_le": None
+	}
+	with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
+		json.dump(sauvegarde, f, ensure_ascii=False, indent=4)
