@@ -1,4 +1,6 @@
 import time
+from jeu import debuter_enquete
+
 def titre():
     print("                              LE MYSTERE DU LOUVRE")
     time.sleep(1)
@@ -21,7 +23,6 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
-    titre()
     print("Bienvenue, détective " + nom_saisi + ". Votre enquête commence maintenant.")
     debuter_enquete(detective)
 

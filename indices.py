@@ -31,7 +31,7 @@ def _cibles(role,verite):
             if code != visiteurs["coupable_principal"] and code != visiteurs["innocente"]:
                 implique.append(code)
     elif role=="faux_vol":
-        for personnage in VISITEURS/
+        for personnage in VISITEURS:
             code=personnage[0]
             implique.append(code)
 
