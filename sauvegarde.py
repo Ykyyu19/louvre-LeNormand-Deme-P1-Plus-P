@@ -4,15 +4,15 @@ import os
 
 def verifier():
     chemin = "data/sauvegarde.json"
-    if not os.path.exists(chemin)
+    if not os.path.exists(chemin):
         return False
     with open(chemin, "r", encoding="utf-8") as f:
         texte = f.read()
     if texte.strip() == "":
         return False
     with open(chemin, "r", encoding="utf-8") as f:
-        contenue = json.load(f)
-    for cle in ["detective", "contexte", "verité"]:
+        contenu = json.load(f)
+    for cle in ["detective", "contexte", "verite"]:
         if cle not in contenu:
             return False
         if contenu[cle] is None:
@@ -20,17 +20,18 @@ def verifier():
     return True
 
 def charger():
+    chemin = "data/sauvegarde.json"
     with open(chemin, "r", encoding="utf-8") as f:
         contenu = json.load(f)
         detective = contenu["detective"]
-        contexte = contexte["contexte0"]
+        contexte = contenu["contexte"]
         verite = contenu["verite"]
         return detective, contexte, verite
 
 def sauvegarder(detective, contexte, verite):
     sauvegarde = {
         "detective": detective,
-        "contexte": contenu,
+        "contexte": contexte,
         "verite": verite,
         "sauvegarde_le":time.strftime("%d/%m/%Y %H:%M:%S")
     }

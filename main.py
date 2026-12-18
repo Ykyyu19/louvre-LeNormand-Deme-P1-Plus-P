@@ -21,6 +21,9 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
+    titre()
+    print("Bienvenue, détective " + nom_saisi + ". Votre enquête commence maintenant.")
+    debuter_enquete(detective)
 
 if __name__ == "__main__":
     main()
